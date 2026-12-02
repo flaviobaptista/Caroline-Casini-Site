@@ -16,28 +16,30 @@ Altere este bloco para atualizar a identidade, contatos, endereço, chamadas e l
   "genericEyebrow": "Um cuidado para você",
   "contacts": {
     "email": "contato@carolinecasini.com.br",
-    "phone": "+5511999999999",
-    "phoneDisplay": "(11) 99999-9999",
-    "whatsapp": "+5511999999999",
-    "whatsappDisplay": "(11) 99999-9999"
+    "phone": "+5511927006513",
+    "phoneDisplay": "(11) 92700-6513",
+    "whatsapp": "+5511927006513",
+    "whatsappDisplay": "(11) 92700-6513"
   },
   "address": {
-    "display": "Endereço demonstrativo — atualize antes de publicar",
-    "street": "Rua Exemplo, 123",
-    "city": "São Paulo",
+    "display": "Rua Capitão Cassiano Ricardo de Toledo, 851, Centro, Jundiaí SP, 13201-840, Brasil",
+    "street": "Rua Capitão Cassiano Ricardo de Toledo, 851",
+    "city": "Jundiaí",
     "region": "SP",
-    "mapQuery": "Clínica de estética, São Paulo, SP",
-    "zoom": 14
+    "postalCode": "13201-840",
+    "mapQuery": "",
+    "mapEmbedUrl": "",
+    "zoom": 18
   },
   "socials": [
-    { "name": "Instagram", "icon": "instagram", "url": "#", "enabled": true },
-    { "name": "Facebook", "icon": "facebook", "url": "#", "enabled": true },
-    { "name": "X", "icon": "x", "url": "#", "enabled": true },
-    { "name": "TikTok", "icon": "tiktok", "url": "#", "enabled": true },
-    { "name": "Threads", "icon": "threads", "url": "#", "enabled": true },
-    { "name": "YouTube", "icon": "youtube", "url": "#", "enabled": true },
-    { "name": "Pinterest", "icon": "pinterest", "url": "#", "enabled": true },
-    { "name": "LinkedIn", "icon": "linkedin", "url": "#", "enabled": true }
+    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/dra.carolinecasini?gwpx=M2ptcWJibDh1Z2F2", "enabled": true },
+    { "name": "Facebook", "icon": "facebook", "url": "#", "enabled": false },
+    { "name": "X", "icon": "x", "url": "#", "enabled": false },
+    { "name": "TikTok", "icon": "tiktok", "url": "#", "enabled": false },
+    { "name": "Threads", "icon": "threads", "url": "#", "enabled": false },
+    { "name": "YouTube", "icon": "youtube", "url": "#", "enabled": false },
+    { "name": "Pinterest", "icon": "pinterest", "url": "#", "enabled": false },
+    { "name": "LinkedIn", "icon": "linkedin", "url": "#", "enabled": false }
   ]
 }
 ```

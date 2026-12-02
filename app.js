@@ -16,9 +16,10 @@ async function readMarkdown(name) {
 
 const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const safeUrl = (value = "#") => /^(https?:|mailto:|tel:|#|\/|\.\/)/i.test(String(value)) ? String(value) : "#";
-const waUrl = (settings, message = "Olá! Gostaria de saber mais sobre os atendimentos.") => {
+const waUrl = (settings, message) => {
   const phone = String(settings.contacts?.whatsapp || "").replace(/\D/g, "");
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  const text = message || settings.defaultWhatsAppMessage || "Olá! Gostaria de saber mais sobre os atendimentos.";
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 };
 const money = (value) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(value) || 0);
 const richText = (paragraphs = []) => paragraphs.map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`).join("");
@@ -127,7 +128,10 @@ function renderContact(page, data, settings) {
     { icon: "◉", label: c.phoneLabel, value: settings.contacts.phoneDisplay, href: `tel:${settings.contacts.phone}` },
     { icon: "◌", label: c.whatsappLabel, value: settings.contacts.whatsappDisplay, href: waUrl(settings, c.whatsappMessage) }
   ].map((item) => `<div class="contact-item"><span class="contact-icon" aria-hidden="true">${item.icon}</span><div><small>${escapeHTML(item.label)}</small><a href="${escapeHTML(item.href)}">${escapeHTML(item.value)}</a></div></div>`).join("");
-  const map = `https://maps.google.com/maps?q=${encodeURIComponent(settings.address.mapQuery)}&t=&z=${encodeURIComponent(settings.address.zoom || 14)}&ie=UTF8&iwloc=&output=embed`;
+  const address = settings.address || {};
+  const addressQuery = address.mapQuery || [address.street, address.district, address.city, address.region, address.postalCode, "Brasil"].filter(Boolean).join(", ") || address.display || "";
+  const fallbackMap = `https://maps.google.com/maps?q=${encodeURIComponent(addressQuery)}&z=${encodeURIComponent(address.zoom || 18)}&iwloc=A&output=embed`;
+  const map = address.mapEmbedUrl || fallbackMap;
   return sectionShell(page, `<div class="section-heading"><p class="eyebrow">${escapeHTML(c.eyebrow)}</p><h2>${escapeHTML(c.title)} <span class="gold-text">${escapeHTML(c.titleAccent)}</span></h2><p class="lead">${escapeHTML(c.description)}</p></div><div class="contact-panel"><div class="contact-copy"><h3>${escapeHTML(c.panelTitle)}</h3><p class="body-copy">${escapeHTML(c.panelText)}</p><div class="contact-list">${contacts}</div>${cta(c.buttonLabel, waUrl(settings, c.whatsappMessage))}<div style="margin-top:26px"><div class="social-list">${renderSocials(settings)}</div></div></div><div class="contact-map"><iframe title="${escapeHTML(c.mapTitle)}" src="${escapeHTML(map)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>`);
 }
 
@@ -379,6 +383,7 @@ async function init() {
     const entries = await Promise.all(FILES.map(async (name) => [name, await readMarkdown(name)]));
     const data = Object.fromEntries(entries);
     const settings = data.settings;
+    settings.defaultWhatsAppMessage = data.contact.whatsappMessage || settings.defaultWhatsAppMessage;
     $("[data-brand]").textContent = settings.brandName;
     $("[data-brand-subtitle]").textContent = settings.brandSubtitle;
     $(".header-cta").firstChild.textContent = `${settings.headerCtaLabel || "Agendar"} `;

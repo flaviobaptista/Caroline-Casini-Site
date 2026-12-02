@@ -16,6 +16,6 @@ Os contatos e o endereço base estão em `settings.md` para serem atualizados em
   "whatsappLabel": "WhatsApp",
   "mapTitle": "Mapa de localização aproximada da clínica",
   "buttonLabel": "Chamar no WhatsApp",
-  "whatsappMessage": "Olá, Caroline! Gostaria de informações e horários disponíveis."
+  "whatsappMessage": "Olá, Caroline! Vim do Site e gostaria de agendar um procedimento com você!😊🩷."
 }
 ```

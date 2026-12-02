@@ -13,8 +13,8 @@ Exemplo inteiramente fictício para apresentar a chamada de pacientes modelo par
   "imageAlt": "Cliente recebendo tratamento estético na região dos glúteos, imagem ilustrativa para a chamada de paciente modelo",
   "photoDisclaimer": "Seja nossa paciente modelo",
   "prices": [
-    { "label": "Avaliação individual", "value": 0, "note": "Sem custo neste exemplo demonstrativo" },
-    { "label": "Condição modelo", "value": 590, "note": "Valor fictício de demonstração" }
+    { "label": "Avaliação individual", "value": 0, "note": "Sem custo" },
+    { "label": "Condição modelo", "value": 6500, "note": " Harmonização glútea" }
   ],
   "terms": "A participação depende de avaliação, critérios definidos pela profissional e autorização específica para uso de imagens. Valor e condições são apenas exemplos e devem ser substituídos antes de qualquer divulgação.",
   "buttonLabel": "Quero saber mais",
