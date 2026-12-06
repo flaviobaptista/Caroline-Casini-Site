@@ -82,11 +82,16 @@ function renderAbout(page, data, settings) {
 
 function renderClinic(page, data, settings) {
   const c = data.clinic;
-  const copy = `<div class="split-copy reveal"><p class="eyebrow">${escapeHTML(c.eyebrow)}</p><h2>${escapeHTML(c.title)} <span class="gold-text">${escapeHTML(c.titleAccent)}</span></h2><div class="body-copy">${richText(c.paragraphs)}</div><div class="clinic-features">${c.features.map((feature) => `<article class="feature-card"><span>${escapeHTML(feature.number)}</span><strong>${escapeHTML(feature.title)}</strong><p>${escapeHTML(feature.description)}</p></article>`).join("")}</div><div style="margin-top:26px">${cta(c.buttonLabel, waUrl(settings, c.whatsappMessage))}</div></div>`;
+  const features = (c.features || []).map((feature) => `<article class="feature-card"><span>${escapeHTML(feature.number)}</span><strong>${escapeHTML(feature.title)}</strong><p>${escapeHTML(feature.description)}</p></article>`).join("");
+  const featureList = features ? `<div class="clinic-features">${features}</div>` : "";
+  const copy = `<div class="split-copy reveal"><p class="eyebrow">${escapeHTML(c.eyebrow)}</p><h2>${escapeHTML(c.title)} <span class="gold-text">${escapeHTML(c.titleAccent)}</span></h2><div class="body-copy">${richText(c.paragraphs)}</div>${featureList}<div style="margin-top:26px">${cta(c.buttonLabel, waUrl(settings, c.whatsappMessage))}</div></div>`;
   const image = `<div class="editorial-image reveal reveal-delay-1"><img src="${escapeHTML(c.image)}" alt="${escapeHTML(c.imageAlt)}" loading="lazy"/><div class="image-label">${escapeHTML(c.imageCaption)}</div></div>`;
   const p = c.carolineSpotlight;
   const spotlight = p?.enabled === false ? "" : `<aside class="clinic-profile-spotlight reveal"><div class="clinic-profile-image"><img src="${escapeHTML(p?.image || "./img/profissional/caroline-no-consultorio.jpg")}" alt="${escapeHTML(p?.imageAlt || "Caroline Casini em retrato profissional")}" loading="lazy" decoding="async"/></div><div class="clinic-profile-copy"><p class="eyebrow">${escapeHTML(p?.eyebrow || "Quem cuida de você")}</p><h3>${escapeHTML(p?.title || "Acolhimento em cada etapa")}</h3><p>${escapeHTML(p?.description || "Cuidado com ciência, escuta e atenção à sua individualidade.")}</p></div></aside>`;
-  return sectionShell(page, `<div class="split-layout reverse">${copy}${image}</div>${spotlight}`, "soft-section");
+  const galleryContent = c.gallery || {};
+  const galleryPhotos = (galleryContent.photos || []).filter((photo) => photo.enabled !== false);
+  const gallery = galleryContent.enabled !== false && galleryPhotos.length ? `<div class="clinic-gallery"><div class="clinic-gallery-heading"><p class="eyebrow">${escapeHTML(galleryContent.eyebrow || "Conheça nosso espaço")}</p><h3>${escapeHTML(galleryContent.title || "Um ambiente pensado")} ${galleryContent.titleAccent ? `<span class="gold-text">${escapeHTML(galleryContent.titleAccent)}</span>` : ""}</h3><p class="lead">${escapeHTML(galleryContent.description || "")}</p></div><div class="clinic-gallery-grid">${galleryPhotos.map((photo, index) => `<figure class="clinic-gallery-card reveal reveal-delay-${index % 4}"><div class="clinic-gallery-image"><img src="${escapeHTML(photo.image)}" alt="${escapeHTML(photo.alt || "Ambiente da clínica")}" loading="lazy" decoding="async"/></div></figure>`).join("")}</div></div>` : "";
+  return sectionShell(page, `<div class="split-layout reverse">${copy}${image}</div>${spotlight}${gallery}`, "soft-section");
 }
 
 function renderServices(page, data, settings) {
@@ -110,8 +115,12 @@ function renderServices(page, data, settings) {
 
 function renderModels(page, data, settings) {
   const m = data.models;
-  const prices = m.prices.map((price) => `<div class="price-card"><span>${escapeHTML(price.label)}</span><strong>${money(price.value)}</strong><small>${escapeHTML(price.note)}</small></div>`).join("");
-  return sectionShell(page, `<div class="model-layout"><div class="model-photo reveal"><img src="${escapeHTML(m.image)}" alt="${escapeHTML(m.imageAlt)}" loading="lazy"/><div class="model-disclaimer">${escapeHTML(m.photoDisclaimer)}</div></div><div class="reveal reveal-delay-1"><p class="eyebrow">${escapeHTML(m.eyebrow)}</p><h2>${escapeHTML(m.title)} <span class="gold-text">${escapeHTML(m.titleAccent)}</span></h2><p class="lead">${escapeHTML(m.description)}</p><div class="price-grid">${prices}</div><p class="body-copy">${escapeHTML(m.terms)}</p>${cta(m.buttonLabel, waUrl(settings, m.whatsappMessage))}</div></div>`, "soft-section");
+  const prices = (m.prices || []).map((price) => `<div class="price-card"><span>${escapeHTML(price.label)}</span>${price.prefix ? `<small class="price-prefix">${escapeHTML(price.prefix)}</small>` : ""}<strong>${money(price.value)}</strong><small>${escapeHTML(price.note)}</small></div>`).join("");
+  const other = m.otherModels || {};
+  const form = other.form || {};
+  const otherModel = other.enabled === false ? "" : `<aside class="model-interest-card reveal reveal-delay-2"><p class="eyebrow">${escapeHTML(other.eyebrow || "Outros procedimentos")}</p><h3>${escapeHTML(other.title || "Quer ser nossa modelo?")}</h3><p>${escapeHTML(other.description || "Demonstre seu interesse em futuras oportunidades de outros procedimentos.")}</p><button class="button" type="button" data-open-model-dialog aria-haspopup="dialog" aria-controls="model-interest-dialog">${escapeHTML(other.buttonLabel || "Quero entrar na lista")} <span aria-hidden="true">↗</span></button></aside>`;
+  const interestDialog = other.enabled === false ? "" : `<dialog class="model-lead-dialog" id="model-interest-dialog" aria-labelledby="model-interest-title" aria-describedby="model-interest-description"><div class="model-lead-dialog-inner"><button class="model-lead-dialog-close" type="button" data-close-model-dialog aria-label="${escapeHTML(form.closeLabel || "Fechar formulário")}">×</button><p class="eyebrow">${escapeHTML(other.eyebrow || "Outros procedimentos")}</p><h2 id="model-interest-title">${escapeHTML(form.title || "Entre para a lista de interesse")}</h2><p class="lead" id="model-interest-description">${escapeHTML(form.description || "Preencha seus dados. Ao enviar, o WhatsApp será aberto com as informações para você encaminhar à clínica.")}</p><form class="model-lead-form" id="model-interest-form" data-whatsapp-message="${escapeHTML(other.whatsappMessage || "Olá, Caroline! Quero entrar na lista de interesse para ser paciente modelo em outros procedimentos.")}" data-phone-error="${escapeHTML(form.phoneError || "Informe um telefone com DDD.")}"><div class="model-lead-fields"><div class="model-lead-field"><label for="model-first-name">${escapeHTML(form.firstNameLabel || "Nome")}</label><input id="model-first-name" name="firstName" type="text" autocomplete="given-name" maxlength="80" required/></div><div class="model-lead-field"><label for="model-last-name">${escapeHTML(form.lastNameLabel || "Sobrenome")}</label><input id="model-last-name" name="lastName" type="text" autocomplete="family-name" maxlength="100" required/></div><div class="model-lead-field"><label for="model-age">${escapeHTML(form.ageLabel || "Idade")}</label><input id="model-age" name="age" type="number" inputmode="numeric" min="1" max="120" step="1" required/></div><div class="model-lead-field"><label for="model-phone">${escapeHTML(form.phoneLabel || "Telefone com DDD")}</label><input id="model-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${escapeHTML(form.phonePlaceholder || "(11) 99999-9999")}" pattern="[0-9+() .-]{10,24}" required/></div></div><p class="model-lead-dialog-note">${escapeHTML(form.privacyNote || "Os dados serão incluídos na mensagem do WhatsApp e não ficam salvos neste site.")}</p><button class="button model-lead-submit" type="submit">${escapeHTML(form.submitLabel || "Enviar pelo WhatsApp")} <span aria-hidden="true">↗</span></button></form></div></dialog>`;
+  return sectionShell(page, `<div class="model-layout"><div class="model-photo reveal"><img src="${escapeHTML(m.image)}" alt="${escapeHTML(m.imageAlt)}" loading="lazy"/><div class="model-disclaimer">${escapeHTML(m.photoDisclaimer)}</div></div><div class="model-copy reveal reveal-delay-1"><p class="eyebrow">${escapeHTML(m.eyebrow)}</p><h2>${escapeHTML(m.title)} <span class="gold-text">${escapeHTML(m.titleAccent)}</span></h2><p class="lead">${escapeHTML(m.description)}</p><div class="model-opportunity-grid"><article class="model-opportunity-card"><div class="price-grid">${prices}</div><p class="body-copy">${escapeHTML(m.terms)}</p>${cta(m.buttonLabel, waUrl(settings, m.whatsappMessage))}</article>${otherModel}</div></div></div>${interestDialog}`, "soft-section");
 }
 
 function renderProducts(page, data, settings) {
@@ -245,15 +254,43 @@ function applySeo(seo, settings) {
   if (!$('link[rel="canonical"]')) {
     const canonical = document.createElement("link"); canonical.rel = "canonical"; canonical.href = seo.url; document.head.append(canonical);
   } else $('link[rel="canonical"]').href = seo.url;
-  const schema = { "@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", name: settings.brandName, description: seo.description, image: seoImage, telephone: settings.contacts.phone, email: settings.contacts.email, url: seo.url, address: { "@type": "PostalAddress", streetAddress: settings.address.street, addressLocality: settings.address.city, addressRegion: settings.address.region, addressCountry: "BR" }, sameAs: settings.socials.map((social) => social.url).filter((url) => url && url !== "#") };
+  const schema = { "@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", name: settings.brandName, description: seo.description, image: seoImage, telephone: settings.contacts.phone, email: settings.contacts.email, url: seo.url, address: { "@type": "PostalAddress", streetAddress: settings.address.street, postalCode: settings.address.postalCode, addressLocality: settings.address.city, addressRegion: settings.address.region, addressCountry: "BR" }, sameAs: settings.socials.map((social) => social.url).filter((url) => url && url !== "#") };
   let script = $('#business-schema');
   if (!script) { script = document.createElement("script"); script.id = "business-schema"; script.type = "application/ld+json"; document.head.append(script); }
   script.textContent = JSON.stringify(schema);
 }
 
-function setupInteractions(theme, navigation) {
+function setupInteractions(theme, navigation, settings) {
   const savedTheme = localStorage.getItem("caroline-casini-theme");
   applyTheme(theme, savedTheme === "dark" ? "dark" : "light");
+  const modelInterestDialog = $("#model-interest-dialog");
+  const modelInterestForm = $("#model-interest-form");
+  const modelPhoneInput = $("#model-phone");
+  $$('[data-open-model-dialog]').forEach((button) => button.addEventListener("click", () => modelInterestDialog?.showModal()));
+  $$('[data-close-model-dialog]').forEach((button) => button.addEventListener("click", () => modelInterestDialog?.close()));
+  modelInterestDialog?.addEventListener("click", (event) => {
+    if (event.target === modelInterestDialog) modelInterestDialog.close();
+  });
+  modelPhoneInput?.addEventListener("input", () => modelPhoneInput.setCustomValidity(""));
+  modelInterestForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const values = new FormData(modelInterestForm);
+    const firstName = String(values.get("firstName") || "").trim();
+    const lastName = String(values.get("lastName") || "").trim();
+    const age = String(values.get("age") || "").trim();
+    const phone = String(values.get("phone") || "").trim();
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+      modelPhoneInput.setCustomValidity(modelInterestForm.dataset.phoneError || "Informe um telefone válido com DDD.");
+      modelPhoneInput.reportValidity();
+      return;
+    }
+    const fullName = `${firstName} ${lastName}`.replace(/\s+/g, " ").trim();
+    const message = [modelInterestForm.dataset.whatsappMessage, "", `Nome: ${fullName}`, `Idade: ${age} anos`, `Telefone: ${phone}`].join("\n");
+    window.open(waUrl(settings, message), "_blank", "noopener,noreferrer");
+    modelInterestDialog.close();
+    modelInterestForm.reset();
+  });
   $$('[data-theme-choice]').forEach((button) => button.addEventListener("click", () => {
     const mode = button.dataset.themeChoice;
     localStorage.setItem("caroline-casini-theme", mode);
@@ -405,7 +442,7 @@ async function init() {
     }).join("");
     renderFooter(settings, pages);
     applySeo(data.seo, settings);
-    setupInteractions(data.theme, pages);
+    setupInteractions(data.theme, pages, settings);
   } catch (error) {
     console.error(error);
     $("#page-content").innerHTML = `<section class="section"><div class="section-inner empty-state"><h2>Não foi possível carregar o conteúdo</h2><p>Abra o site por um servidor local para que o navegador possa ler os arquivos Markdown em <strong>content/</strong>.</p><p>Para instruções rápidas, consulte <strong>README.md</strong>.</p></div></section>`;

@@ -15,19 +15,20 @@ Altere este bloco para atualizar a identidade, contatos, endereço, chamadas e l
   "whatsappCalloutText": "Clique no botão e tenha um atendimento personalizado com a Caroline.",
   "genericEyebrow": "Um cuidado para você",
   "contacts": {
-    "email": "contato@carolinecasini.com.br",
+    "email": "carol1998.casini@outlook.com",
     "phone": "+5511927006513",
     "phoneDisplay": "(11) 92700-6513",
     "whatsapp": "+5511927006513",
     "whatsappDisplay": "(11) 92700-6513"
   },
   "address": {
-    "display": "Rua Capitão Cassiano Ricardo de Toledo, 851, Centro, Jundiaí SP, 13201-840, Brasil",
-    "street": "Rua Capitão Cassiano Ricardo de Toledo, 851",
+    "display": "Golden Office Business & Mall, Rua Capitão Cassiano Ricardo de Toledo, 191, sala 211, 2º andar, Chácara Urbana, Jundiaí - SP, CEP 13201-840, Brasil",
+    "street": "Rua Capitão Cassiano Ricardo de Toledo, 191, Golden Office Business & Mall, sala 211, 2º andar",
     "city": "Jundiaí",
     "region": "SP",
     "postalCode": "13201-840",
-    "mapQuery": "",
+    "district": "Chácara Urbana",
+    "mapQuery": "Golden Office Business & Mall, Rua Capitão Cassiano Ricardo de Toledo, 191, Chácara Urbana, Jundiaí, SP, 13201-840, Brasil",
     "mapEmbedUrl": "",
     "zoom": 18
   },

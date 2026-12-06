@@ -9,7 +9,7 @@ Cada item cria uma seção na página e, se `menu` estiver ativo, um link no men
     { "id": "sobre-mim", "label": "Sobre mim", "type": "about", "enabled": true, "menu": true },
     { "id": "clinica", "label": "A clínica", "type": "clinic", "enabled": true, "menu": true },
     { "id": "procedimentos", "label": "Procedimentos", "type": "services", "enabled": true, "menu": true },
-    { "id": "modelos", "label": "Modelo glútea", "type": "models", "enabled": true, "menu": true },
+    { "id": "modelos", "label": "Paciente modelo", "type": "models", "enabled": true, "menu": true },
     { "id": "produtos", "label": "Produtos", "type": "products", "enabled": true, "menu": true },
     { "id": "contato", "label": "Contato", "type": "contact", "enabled": true, "menu": true }
   ]

@@ -1,7 +1,7 @@
 # Sobre a clínica
 Ativo: sim
 
-Descrição demonstrativa do ambiente. Troque as imagens e informações pelos dados reais do espaço.
+Apresentação do espaço da clínica. Edite `gallery.photos` abaixo para exibir, ocultar ou trocar cada foto.
 
 ```json
 {
@@ -9,14 +9,7 @@ Descrição demonstrativa do ambiente. Troque as imagens e informações pelos d
   "title": "Acolhimento em",
   "titleAccent": "cada detalhe",
   "paragraphs": [
-    "A Caroline Casini Clínica de Estética foi idealizada para que você se sinta bem desde o primeiro momento. Um espaço tranquilo, preparado para oferecer privacidade, conforto e atenção individual.",
-    "Cada atendimento começa com uma escuta cuidadosa e uma avaliação personalizada. A proposta é criar uma experiência segura e leve, respeitando seu tempo, suas escolhas e suas características.",
-    "As imagens desta seção são referências ilustrativas. Atualize o endereço, as fotos e a lista de recursos conforme a estrutura real da clínica."
-  ],
-  "features": [
-    { "number": "01", "title": "Atendimento individual", "description": "Tempo reservado para escuta e avaliação." },
-    { "number": "02", "title": "Ambiente acolhedor", "description": "Conforto e privacidade em cada visita." },
-    { "number": "03", "title": "Cuidado responsável", "description": "Informação clara antes de cada escolha." }
+    "Um espaço acolhedor, preparado para oferecer conforto, privacidade e tranquilidade. Cada atendimento é individualizado, com escuta cuidadosa e avaliação personalizada. As fotos mostram os ambientes e alguns momentos de cuidado na clínica Caroline Casini."
   ],
   "image": "./img/IMG_6527.JPG.jpeg",
   "imageAlt": "Ambiente de spa com iluminação acolhedora, referência ilustrativa para a clínica",
@@ -28,6 +21,23 @@ Descrição demonstrativa do ambiente. Troque as imagens e informações pelos d
     "eyebrow": "Quem cuida de você",
     "title": "Acolhimento em cada etapa",
     "description": "Caroline une conhecimento, escuta e sensibilidade para que cada atendimento seja pensado com atenção à sua individualidade."
+  },
+  "gallery": {
+    "enabled": true,
+    "eyebrow": "Conheça nosso espaço",
+    "title": "Um ambiente preparado",
+    "titleAccent": "para acolher",
+    "description": "Conheça os ambientes, os detalhes e a rotina de cuidado da Caroline Casini Clínica de Estética.",
+    "photos": [
+      { "enabled": true, "image": "./img/clinica/caroline-no-espaco.jpg", "alt": "Caroline Casini sorrindo na sala de atendimento da clínica." },
+      { "enabled": true, "image": "./img/clinica/sala-de-atendimento.jpg", "alt": "Maca pronta para atendimento em uma sala clara, com iluminação suave." },
+      { "enabled": true, "image": "./img/clinica/vista-da-clinica.jpg", "alt": "Poltrona de atendimento junto às amplas janelas da clínica." },
+      { "enabled": true, "image": "./img/clinica/equipamentos-esteticos.jpg", "alt": "Equipamentos estéticos organizados na sala de atendimento." },
+      { "enabled": true, "image": "./img/clinica/consultorio-elegante.jpg", "alt": "Vista do consultório, com mesa de atendimento, poltrona e janelas amplas." },
+      { "enabled": true, "image": "./img/clinica/sala-com-luz-natural.jpg", "alt": "Poltrona profissional e luz natural em um dos ambientes da clínica." },
+      { "enabled": true, "image": "./img/clinica/visao-geral-dos-ambientes.jpg", "alt": "Composição com diferentes salas, maca e equipamentos da clínica." },
+      { "enabled": true, "image": "./img/clinica/atendimento-na-clinica.jpg", "alt": "Caroline realiza um atendimento estético, com luvas e máscara de proteção." }
+    ]
   },
   "buttonLabel": "Agendar uma visita",
   "whatsappMessage": "Olá! Gostaria de conhecer o espaço da clínica."

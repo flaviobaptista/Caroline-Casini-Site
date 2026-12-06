@@ -24,7 +24,7 @@ Cada arquivo de `content/` é Markdown com um bloco cercado por ```` ```json ```
 | `about.md` | Biografia, formação e galeria de fotos da Caroline |
 | `clinic.md` | Apresentação demonstrativa do espaço e destaque profissional da Caroline |
 | `services.md` | Procedimentos, descrições e imagens |
-| `models.md` | Chamada demonstrativa para paciente modelo e valores de exemplo |
+| `models.md` | Vaga de paciente modelo em harmonização glútea e lista para outros procedimentos |
 | `products.md` | Vitrine, preços e produtos de exemplo |
 | `contact.md` | Textos da página Contato, que inclui o mapa |
 | `seo.md` | Título, descrição, domínio, imagem de compartilhamento e palavras-chave |
@@ -46,7 +46,7 @@ Os links de redes sociais estão como `#`; substitua-os pelas contas oficiais. O
 
 ## Imagens e conteúdo demonstrativo
 
-As fotos usam URLs ilustrativas externas e precisam de conexão com a internet para aparecer. A modelo, os preços dos procedimentos de paciente modelo e os produtos são fictícios para demonstração. Substitua os exemplos por conteúdo autorizado e revise as informações de atendimento antes de publicar.
+As fotos enviadas para a clínica ficam em `img/clinica/` e aparecem na galeria configurada em `clinic.md`, no bloco `gallery.photos`. Edite `enabled`, `image` e `alt` para exibir, ocultar ou substituir cada foto. Outras fotos ilustrativas podem usar URLs externas e precisam de conexão com a internet. A foto da paciente modelo e os produtos são ilustrativos; o valor de harmonização glútea e a chamada para a lista de interesse são editáveis em `models.md`. Substitua os exemplos por conteúdo autorizado e revise as informações de atendimento antes de publicar.
 
 ## SEO e compartilhamento
 

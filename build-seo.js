@@ -66,6 +66,7 @@ const businessSchema = {
   address: {
     "@type": "PostalAddress",
     streetAddress: settings.address.street,
+    postalCode: settings.address.postalCode,
     addressLocality: settings.address.city,
     addressRegion: settings.address.region,
     addressCountry: "BR"
