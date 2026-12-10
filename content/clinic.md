@@ -15,7 +15,7 @@ Apresentação do espaço da clínica. Edite `gallery.photos` abaixo para exibir
   "imageAlt": "Ambiente de spa com iluminação acolhedora, referência ilustrativa para a clínica",
   "imageCaption": "Seu tempo de cuidado começa aqui.",
   "carolineSpotlight": {
-    "enabled": true,
+    "enabled": false,
     "image": "./img/profissional/caroline-no-consultorio.jpg",
     "imageAlt": "Caroline Casini em retrato profissional no consultório",
     "eyebrow": "Quem cuida de você",
@@ -35,7 +35,6 @@ Apresentação do espaço da clínica. Edite `gallery.photos` abaixo para exibir
       { "enabled": true, "image": "./img/clinica/equipamentos-esteticos.jpg", "alt": "Equipamentos estéticos organizados na sala de atendimento." },
       { "enabled": true, "image": "./img/clinica/consultorio-elegante.jpg", "alt": "Vista do consultório, com mesa de atendimento, poltrona e janelas amplas." },
       { "enabled": true, "image": "./img/clinica/sala-com-luz-natural.jpg", "alt": "Poltrona profissional e luz natural em um dos ambientes da clínica." },
-      { "enabled": true, "image": "./img/clinica/visao-geral-dos-ambientes.jpg", "alt": "Composição com diferentes salas, maca e equipamentos da clínica." },
       { "enabled": true, "image": "./img/clinica/atendimento-na-clinica.jpg", "alt": "Caroline realiza um atendimento estético, com luvas e máscara de proteção." }
     ]
   },

@@ -33,7 +33,7 @@ Edite os textos e a foto da capa editorial, além da imagem, botões, estatísti
     { "value": "Ciência +", "label": "sensibilidade" }
   ],
   "promo": {
-    "enabled": true,
+    "enabled": false,
     "eyebrow": "Condição de lançamento",
     "title": "Um momento especial para cuidar de você",
     "description": "Agende uma avaliação e conheça as condições especiais de inauguração. A indicação e os valores são definidos após uma conversa individual.",
