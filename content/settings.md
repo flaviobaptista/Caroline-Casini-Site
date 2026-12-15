@@ -15,7 +15,7 @@ Altere este bloco para atualizar a identidade, contatos, endereço, chamadas e l
   "whatsappCalloutText": "Clique no botão e tenha um atendimento personalizado com a Caroline.",
   "genericEyebrow": "Um cuidado para você",
   "contacts": {
-    "email": "carol1998.casini@outlook.com",
+    "email": "dracarolinecasini@gmail.com",
     "phone": "+5511927006513",
     "phoneDisplay": "(11) 92700-6513",
     "whatsapp": "+5511927006513",
